@@ -165,6 +165,16 @@
   .ladder b { font-weight: 500; font-size: 17.5px; }
   .ladder .small { margin-top: 3px; }
 
+  /* Frameworks */
+  .fw { margin-top: 12px; border-top: 1px solid var(--hair); }
+  .fw article { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: 6px 28px; padding: 16px 0; border-bottom: 1px solid var(--hair); }
+  .fw h4 { margin: 0; font-weight: 500; font-size: 17.5px; letter-spacing: -0.01em; line-height: 1.3; text-wrap: balance; }
+  .fw ul { margin: 0; padding: 0; list-style: none; }
+  .fw li { font-size: 15.5px; line-height: 1.5; color: var(--ink-2); }
+  .fw li + li { margin-top: 8px; }
+  .fw li a { color: var(--ink); }
+  @media (max-width: 680px) { .fw article { grid-template-columns: 1fr; } }
+
   /* Downloads */
   .dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin-top: 20px; }
   .dl > div { background: var(--paper); border: 1.5px solid var(--hair); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
@@ -245,6 +255,7 @@
     <li><a href="#lies">Evals lie</a></li>
     <li><a href="#runs">How many runs</a></li>
     <li><a href="#spread">How it spreads</a></li>
+    <li><a href="#tools">Tools by harness</a></li>
     <li><a href="#download">Downloads</a></li>
     <li><a href="#reading">Further reading</a></li>
   </ol>
@@ -256,7 +267,7 @@
 <section class="part" id="thursday">
   <div class="wrap">
     <h2>On Thursday, after QCon</h2>
-    <p class="part-lede">Paste these into your coding agent. They work with any eval framework: <a href="https://github.com/edonadei/caliper">Caliper</a>, <a href="https://code.claude.com/docs/en/plugin-evals">claude plugin eval</a>, or a <code>pytest</code> file of your own.</p>
+    <p class="part-lede">Paste these into your coding agent. They work with any eval framework: <a href="https://github.com/edonadei/caliper">Caliper</a>, <a href="https://code.claude.com/docs/en/plugin-evals">claude plugin eval</a>, a <code>pytest</code> file of your own, or <a href="#tools">the tool built into your harness</a>.</p>
 
     <ol class="steps">
       <li>
@@ -600,6 +611,128 @@
       <p>When a vibe-coded PR lands on a skill you own with no runs attached, push back in review. That is where its author learns the most, and it calibrates the flywheel, so automated improvement of skills and evals gets better over time.</p>
       <p>Credit small, well-found changes. A coworker kept shaving time off one CLI the agent leaned on: documenting it so agents used it well, rewriting it in a compiled language, then, after reading traces showed it was called constantly, keeping one RPC session open. A huge win from a few small changes.</p>
       <p>Leaders: fund learning paths, run leaderboards, and count eval work in promotion reviews. Credit the people who wrote the eval, calibrated the check and found new failures, not leaderboard rank.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Frameworks ================= -->
+<section class="part" id="tools">
+  <div class="wrap">
+    <h2>Eval tools for your harness</h2>
+    <p class="part-lede">The method on this page works in any of these. Pick by where your agent runs: the coding agent your team already uses, or the SDK you are building on. Checked December 15, 2026. This moves fast.</p>
+
+    <div class="block">
+      <h3>Coding agents</h3>
+      <div class="fw">
+        <article>
+          <h4>Claude Code</h4>
+          <ul>
+            <li><a href="https://code.claude.com/docs/en/plugin-evals"><code>claude plugin eval</code></a>: runs a plugin’s test cases with and without the plugin and reports the difference. <code>claude plugin eval init</code> scaffolds a suite.</li>
+            <li><a href="https://claude.com/blog/improving-skill-creator-test-measure-and-refine-agent-skills">skill-creator</a>: evals for a single skill, a benchmark mode that tracks pass rate, time and tokens, and blind comparisons of two versions or of skill against no skill. Its <code>evals.json</code> is a different format from plugin evals; neither reads the other’s cases.</li>
+            <li><a href="https://x.com/ClaudeDevs/status/2132635379463537078"><code>/eval-builder</code></a>: turns past pull requests into a code-review eval.</li>
+          </ul>
+        </article>
+        <article>
+          <h4>Codex</h4>
+          <ul>
+            <li><a href="https://developers.openai.com/blog/eval-skills">Testing agent skills systematically with evals</a>: OpenAI’s recipe. Run <code>codex exec --json</code>, then write checks on the event log.</li>
+            <li><a href="https://www.promptfoo.dev/docs/providers/openai-codex-sdk/">Promptfoo’s <code>openai:codex-sdk</code> provider</a> scores Codex’s answers and tool calls. OpenAI agreed to acquire Promptfoo in March 2026.</li>
+            <li>The hosted OpenAI Evals API and dashboard <a href="https://developers.openai.com/api/docs/guides/evals">shut down on November 30, 2026</a>; OpenAI’s migration guide points to Promptfoo.</li>
+          </ul>
+        </article>
+        <article>
+          <h4>GitHub Copilot</h4>
+          <ul>
+            <li><a href="https://github.com/github/evals">Copilot Evals</a> (public preview since November 17, 2026): <code>/eval</code> writes and reruns evals for <code>AGENTS.md</code>, instruction and prompt files, skills, custom agents and MCP tools. It checks the result and the path the agent took. Runs on Microsoft’s Vally engine; in Copilot CLI it needs experimental mode.</li>
+          </ul>
+        </article>
+        <article>
+          <h4>Gemini CLI and Antigravity</h4>
+          <ul>
+            <li>No built-in eval command for your own skills that we could find. Run them through a cross-agent runner below: Caliper has an Antigravity target, <code>inspect_swe</code> has <code>gemini_cli()</code>.</li>
+            <li>The <a href="https://github.com/google-gemini/gemini-cli">Gemini CLI repo</a> keeps its own <code>evals/</code> suite for the CLI itself. Its README warns against using Gemini CLI to benchmark Gemini 4 models, and free access moved to Antigravity CLI in June 2026.</li>
+          </ul>
+        </article>
+        <article>
+          <h4>Cursor, Windsurf, Kiro, Amp, Factory Droid, OpenCode</h4>
+          <ul>
+            <li>No built-in eval tool that we could find. Call the agent’s headless CLI from <code>pytest</code> or Promptfoo, or use a runner below. Caliper supports OpenCode.</li>
+            <li><a href="https://github.com/docker/skills/pull/125">Docker’s skills repo</a> shows a small do-it-yourself version: one <code>skill_eval.py</code> script with an <code>--agent</code> flag for Claude Code or Codex.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>Runners that work across coding agents</h3>
+      <div class="fw">
+        <article>
+          <h4>Caliper</h4>
+          <ul><li><a href="https://github.com/edonadei/caliper">One <code>.eval.yaml</code></a> for Claude Code, Codex, Antigravity, OpenCode, Pi and Hermes, with paired runs (<code>--ablate</code>) and end-state checks. The runner behind this talk.</li></ul>
+        </article>
+        <article>
+          <h4>Inspect and inspect_swe</h4>
+          <ul><li><a href="https://meridianlabs-ai.github.io/inspect_swe/"><code>inspect_swe</code></a> runs Claude Code, Codex CLI and Gemini CLI as standard agents inside <a href="https://inspect.aisi.org.uk/">Inspect</a> sandboxes, the UK AI Security Institute’s eval framework.</li></ul>
+        </article>
+        <article>
+          <h4>Harbor</h4>
+          <ul><li><a href="https://github.com/harbor-framework/harbor">From the Terminal-Bench team</a>: runs Claude Code, Codex CLI, OpenHands and others on custom benchmarks, in parallel in the cloud. <code>harbor run --agent claude-code</code>.</li></ul>
+        </article>
+        <article>
+          <h4>Promptfoo</h4>
+          <ul><li>Providers for the <a href="https://www.promptfoo.dev/docs/providers/claude-agent-sdk/">Claude Agent SDK</a> (also used for Claude Code) and the <a href="https://www.promptfoo.dev/docs/providers/openai-codex-sdk/">Codex SDK</a>, with YAML test cases and assertions.</li></ul>
+        </article>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>Agent SDKs</h3>
+      <div class="fw">
+        <article>
+          <h4>Claude Agent SDK</h4>
+          <ul><li>No eval module of its own. Use Promptfoo’s <code>anthropic:claude-agent-sdk</code> provider or any runner above, and Anthropic’s <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">guide to agent evals</a>.</li></ul>
+        </article>
+        <article>
+          <h4>OpenAI Agents SDK</h4>
+          <ul><li><a href="https://openai.github.io/openai-agents-python/tracing/">Built-in tracing</a>, on by default. <a href="https://developers.openai.com/api/docs/guides/trace-grading">Trace grading</a> scores whole traces; its Evals-dashboard workflow ended on November 30, 2026.</li></ul>
+        </article>
+        <article>
+          <h4>Google ADK</h4>
+          <ul>
+            <li><a href="https://adk.dev/evaluate/"><code>adk eval</code></a> runs eval sets and scores the tool-call path and the final answer.</li>
+            <li><a href="https://github.com/google/agents-cli"><code>agents-cli eval</code></a> (<code>run</code>, <code>generate</code>, <code>grade</code>, <code>compare</code>) grades traces and works from any coding agent. The <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/agent-evaluation">managed evaluation service on Google Cloud</a> scales it up.</li>
+          </ul>
+        </article>
+        <article>
+          <h4>AWS Strands Agents</h4>
+          <ul><li><a href="https://pypi.org/project/strands-agents-evals/">Strands Evals</a> for test cases and recorded runs before you ship; <a href="https://aws.amazon.com/blogs/machine-learning/evaluate-skill-equipped-agents-with-strands-evals-and-amazon-bedrock-agentcore/">AgentCore Evaluations</a> for live traffic. Both added skill checks: did the agent pick the right skill, and did it follow it.</li></ul>
+        </article>
+        <article>
+          <h4>Microsoft Agent Framework</h4>
+          <ul><li><a href="https://learn.microsoft.com/en-us/agent-framework/agents/evaluation">Built-in evaluation</a>: <code>LocalEvaluator</code> for your own checks and <code>FoundryEvals</code> for Foundry’s judges (task adherence, intent resolution, tool-call accuracy). For Copilot Studio agents: <a href="https://github.com/microsoft/eval-guide">eval-guide</a>.</li></ul>
+        </article>
+        <article>
+          <h4>LangChain and LangGraph</h4>
+          <ul><li><a href="https://github.com/langchain-ai/agentevals">agentevals</a> scores trajectories (exact, unordered, subset match, or a judge); <a href="https://github.com/langchain-ai/openevals">openevals</a> covers answers. Results go to <a href="https://www.langchain.com/langsmith">LangSmith</a>.</li></ul>
+        </article>
+        <article>
+          <h4>Pydantic AI</h4>
+          <ul><li><a href="https://pydantic.dev/docs/ai/evals/evals/">Pydantic Evals</a>: cases in code or YAML, with built-in checks on the tool-call trajectory.</li></ul>
+        </article>
+        <article>
+          <h4>Mastra</h4>
+          <ul><li><a href="https://mastra.ai/docs/evals/overview">Scorers</a> (<code>@mastra/evals</code>): rule-based, statistical or model-graded, runnable in Vitest or on live traffic.</li></ul>
+        </article>
+        <article>
+          <h4>Vercel</h4>
+          <ul><li><a href="https://github.com/vercel/next-evals-oss"><code>@vercel/agent-eval</code></a>, the harness behind Vercel’s Next.js agent evals and the AGENTS.md-versus-skills result in the reading list.</li></ul>
+        </article>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3>Trace and eval platforms</h3>
+      <p class="small">Where traces, judges and dashboards live once you run evals every night. Most take traces from any SDK above: <a href="https://www.braintrust.dev">Braintrust</a>, <a href="https://langfuse.com">Langfuse</a> (open source), <a href="https://arize.com/phoenix">Arize Phoenix</a> (open source), <a href="https://www.langchain.com/langsmith">LangSmith</a>, <a href="https://docs.wandb.ai/weave/">W&amp;B Weave</a>, <a href="https://www.comet.com/site/products/opik/">Opik</a> (open source), <a href="https://github.com/confident-ai/deepeval">DeepEval</a> and <a href="https://docs.ragas.io">Ragas</a> (libraries).</p>
     </div>
   </div>
 </section>
