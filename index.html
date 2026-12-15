@@ -647,10 +647,9 @@
           </ul>
         </article>
         <article>
-          <h4>Gemini CLI and Antigravity</h4>
+          <h4>Antigravity and Antigravity CLI</h4>
           <ul>
-            <li>No built-in eval command for your own skills that we could find. Run them through a cross-agent runner below: Caliper has an Antigravity target, <code>inspect_swe</code> has <code>gemini_cli()</code>.</li>
-            <li>The <a href="https://github.com/google-gemini/gemini-cli">Gemini CLI repo</a> keeps its own <code>evals/</code> suite for the CLI itself. Its README warns against using Gemini CLI to benchmark Gemini 4 models, and free access moved to Antigravity CLI in June 2026.</li>
+            <li>No official eval tooling: Antigravity and Antigravity CLI have no eval command for your own skills, agents or prompts. Run them through a cross-agent runner below: Caliper has an Antigravity target, and the hand-edit eval in this talk ran on Antigravity CLI 1.5.30. The Antigravity SDK (under Agent SDKs) can run tasks unattended, but you write the grading.</li>
           </ul>
         </article>
         <article>
@@ -672,7 +671,7 @@
         </article>
         <article>
           <h4>Inspect and inspect_swe</h4>
-          <ul><li><a href="https://meridianlabs-ai.github.io/inspect_swe/"><code>inspect_swe</code></a> runs Claude Code, Codex CLI and Gemini CLI as standard agents inside <a href="https://inspect.aisi.org.uk/">Inspect</a> sandboxes, the UK AI Security Institute’s eval framework.</li></ul>
+          <ul><li><a href="https://meridianlabs-ai.github.io/inspect_swe/"><code>inspect_swe</code></a> runs Claude Code and Codex CLI as standard agents inside <a href="https://inspect.aisi.org.uk/">Inspect</a> sandboxes, the UK AI Security Institute’s eval framework.</li></ul>
         </article>
         <article>
           <h4>Harbor</h4>
@@ -697,10 +696,9 @@
           <ul><li><a href="https://openai.github.io/openai-agents-python/tracing/">Built-in tracing</a>, on by default. <a href="https://developers.openai.com/api/docs/guides/trace-grading">Trace grading</a> scores whole traces; its Evals-dashboard workflow ended on November 30, 2026.</li></ul>
         </article>
         <article>
-          <h4>Google ADK</h4>
+          <h4>Antigravity SDK</h4>
           <ul>
-            <li><a href="https://adk.dev/evaluate/"><code>adk eval</code></a> runs eval sets and scores the tool-call path and the final answer.</li>
-            <li><a href="https://github.com/google/agents-cli"><code>agents-cli eval</code></a> (<code>run</code>, <code>generate</code>, <code>grade</code>, <code>compare</code>) grades traces and works from any coding agent. The <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/agent-evaluation">managed evaluation service on Google Cloud</a> scales it up.</li>
+            <li>The <a href="https://antigravity.google/docs/sdk/observability/">Antigravity SDK</a> (Python, <code>google-antigravity</code>, still alpha) has an <code>.eval()</code> preset on its agent configs. It sets autonomous permissions and benchmark-style retries so tasks run unattended on the Antigravity harness. Grading is up to you: use the conversation history, stop reason and token usage it returns. The preset is permissive, so run it in a container or VM.</li>
           </ul>
         </article>
         <article>
@@ -836,7 +834,13 @@ caliper run pr-template.eval.yaml --k 5 --model claude-code:claude-opus-5-5@high
         links.forEach(function (a) { a.removeAttribute('aria-current'); });
         var a = byId[e.target.id]; if (!a) return;
         a.setAttribute('aria-current', 'true');
-        a.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        // Scroll only the nav strip sideways. scrollIntoView would also scroll the page.
+        var strip = a.closest('ol');
+        if (strip && strip.scrollWidth > strip.clientWidth) {
+          var l = a.offsetLeft - strip.offsetLeft, r = l + a.offsetWidth;
+          if (l < strip.scrollLeft) strip.scrollLeft = l - 12;
+          else if (r > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = r - strip.clientWidth + 12;
+        }
       });
     }, { rootMargin: '-40% 0px -55% 0px' });
     document.querySelectorAll('section.part').forEach(function (s) { io.observe(s); });
