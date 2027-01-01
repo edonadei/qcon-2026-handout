@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "Vibe checks don't scale: QCon AI New York 2026 Agent Evaluation Handout and Benchmarks"
+message: "If you use the QCon AI New York 2026 evaluation specs, benchmark bundles, or handout material, please cite it using the metadata from this file."
+type: dataset
+authors:
+  - given-names: Emrick
+    family-names: Donadei
+    alias: edonadei
+    orcid: "https://orcid.org/0009-0004-8854-9133"
+    website: "https://edonadei.com"
+repository-code: "https://github.com/edonadei/qcon-2026-handout"
+url: "https://edonadei.com/talks/qcon-2026-agent-evals/"
+abstract: "Companion interactive handout and runnable Caliper evaluation suites (claude-api-drift, pr-hand-edit) from the QCon AI New York 2026 talk 'Vibe checks don't scale: Agent Evals Your Whole Org Can Write and Keep Running'."
+keywords:
+  - ai-agents
+  - agent-evaluation
+  - skill-evaluation
+  - benchmarks
+  - qcon
+date-released: "2026-12-15"
